@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StarTune</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-wrapper">
+    <!-- MAIN TITLE SCREEN -->
+    <section id="titleScreen" class="screen active">
+      <div class="title-hero">
+        <img src="assets/title_screen.png" alt="StarTune Chibi Duo" class="hero-art" />
+        <div class="title-overlay">
+          <span class="badge">✨ RHYTHM RPG ✨</span>
+          <h1 class="main-logo">StarTune</h1>
+          <p class="subtitle">Featuring <b>AYANAM (Mi Amore)</b></p>
+
+          <div class="char-select">
+            <button type="button" class="char-pill active" data-char="duo">👫 Duo Mode</button>
+            <button type="button" class="char-pill" data-char="girl">🎀 Chibi Girl</button>
+            <button type="button" class="char-pill" data-char="boy">🎧 Chibi Boy</button>
+          </div>
+
+          <button id="enterPlayBtn" class="play-cta">▶ PLAY</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAYING SCREEN -->
+    <section id="playScreen" class="screen hidden">
+      <div class="top-bar">
+        <button id="backHomeBtn" class="mini-btn">← Home</button>
+        <h2 class="mini-logo">StarTune</h2>
+        <div class="hud-pills">
+          <span class="pill">SCORE: <b id="score">0</b></span>
+          <span class="pill">COMBO: <b id="combo">0</b>x</span>
+          <span class="pill" id="status">Ready</span>
+        </div>
+      </div>
+
+      <canvas id="gameCanvas" width="900" height="450"></canvas>
+
+      <div class="controls">
+        <button id="unmuteBtn">🔊 Unmute Ayanam</button>
+        <button id="startBtn">🎹 Built-in BGM</button>
+        <label class="upload-btn">
+          🎵 Load MP3
+          <input type="file" id="audioUpload" accept="audio/*" hidden />
+        </label>
+      </div>
+
+      <div id="ytPlayerContainer">
+        <div id="ytPlayer"></div>
+      </div>
+
+      <p class="hint">
+        Press <b>F</b> / <b>↑</b> to <b>Jump</b> star notes • Press <b>J</b> / <b>Space</b> to <b>Slash</b> slimes on the beat!
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const YOUTUBE_VIDEO_ID = "h9jwvc2DdXc";
+    window.ytPlayer = null;
+    window.ytReady = false;
+
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      window.ytPlayer = new YT.Player("ytPlayer", {
+        height: "140",
+        width: "260",
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          mute: 0,
+          playsinline: 1,
+          rel: 0
+        },
+        events: {
+          onReady: () => {
+            window.ytReady = true;
+          }
+        }
+      });
+    }
+  </script>
+  <script src="game.js"></script>
+</body>
+</html>
